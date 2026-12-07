@@ -70,9 +70,10 @@ investigation.
 
 ### MQTT
 
-| Model Name        | `classid` | `model`       | Transport | Firmware | Issue/Discuss                                                | Notes                |
-| ----------------- | --------- | ------------- | --------- | -------- | ------------------------------------------------------------ | -------------------- |
-| `DEEBOT T20 OMNI` | `p1jij8`  | `DARWIN_OMNI` | MQTT      | `1.22.0` | [#114](https://github.com/MVladislav/bumper/discussions/114) | Reported not to run. |
+| Model Name        | `classid` | `model`          | Transport | Firmware | Issue/Discuss                                                | Notes                                                                                                                                                                                                 |
+| ----------------- | --------- | ---------------- | --------- | -------- | ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `DEEBOT N10 PLUS` | `umwv6z`  | `NOBEL_PLUS_INT` | MQTT      | `1.0.9`  | [#156](https://github.com/MVladislav/bumper/discussions/156) | TLS handshake completes with RSA and EC certificates, then the bot closes before sending MQTT CONNECT; likely certificate pinning. Connects to `jmq-ngiot-uk.area.ww.ecouser.net` on 443 without SNI. |
+| `DEEBOT T20 OMNI` | `p1jij8`  | `DARWIN_OMNI`    | MQTT      | `1.22.0` | [#114](https://github.com/MVladislav/bumper/discussions/114) | Reported not to run.                                                                                                                                                                                  |
 
 ### Bluetooth
 
