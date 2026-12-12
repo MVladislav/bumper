@@ -39,6 +39,7 @@ reports do not guarantee current behavior, every feature, or official app suppor
 | `DEEBOT X1 OMNI`         | `1vxt52`, `1b23du` | `EINSTEIN_INT`, `EINSTEIN_WHITE_INT`      | MQTT      | `1.15.7`, `2.3.9` | [#51](https://github.com/MVladislav/bumper/discussions/51)                                                                 | Reported as possibly compatible.                                 |
 | `DEEBOT U2 PRO`          | `7j1tu6`           | `U2_EH2`                                  | MQTT      | `1.4.9`           | [#51](https://github.com/MVladislav/bumper/discussions/51)                                                                 | Reported as compatible; may require RSA certificates.            |
 | `Deebot N30 Plus`        | `va8ygm`, `xw7zp9` | `FS_AES_WHITE_JP_n`, `FS_AES_BLACK_INT_Y` | MQTT      | `1.27.0`          | [#291](https://github.com/MVladislav/bumper/pull/291)                                                                      | Reported as compatible; require RSA rather than EC certificates. |
+| `yeedi vac max`          | `04z443`           | `K781`                                    | MQTT      | `1.2.9`           | -                                                                                                                          | Reported as compatible; require RSA rather than EC certificates. |
 
 ### XMPP
 
