@@ -3,7 +3,6 @@
 from aiohttp.test_utils import TestClient
 import pytest
 
-from bumper.web.hosts import pim_host
 from tests.web.helpers import get_json, post_json
 
 _CONSUMABLE_TYPES = ["sideBrush", "brush", "heap", "dustBag", "oneTimeCloth", "unitCare", "dModule"]
@@ -19,7 +18,7 @@ async def test_get_purchase_url_lists_every_consumable(webserver_client: TestCli
     entries = body["data"]
     assert [entry["type"] for entry in entries] == _CONSUMABLE_TYPES
     for entry in entries:
-        assert entry["icon"].startswith(f"https://{pim_host()}/api/pim/file/get/")
+        assert entry["icon"] == ""
         assert entry["url"] == ""
         assert entry["paramType"] == "URL"
         assert entry["hasLifeSpan"] == 0
