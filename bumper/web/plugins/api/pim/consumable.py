@@ -65,7 +65,9 @@ async def _handle_get_purchase_url(_: Request) -> Any:
         {
             "id": "62df48fe55e82d6b346214d9",  # pragma: allowlist secret
             "name": "Side Brush",
-            "icon": f"https://{pim_host()}/api/pim/file/get/61a5f036ed50344bd5b52819",
+            # An empty icon lets the app keep the component picture that ships with
+            # it; Bumper has no artwork of its own to put here.
+            "icon": "",
             "url": "",
             "paramType": "URL",
             "type": "sideBrush",
@@ -82,7 +84,7 @@ async def _handle_get_purchase_url(_: Request) -> Any:
         {
             "id": "62df495e176a4d3d8780acdc",  # pragma: allowlist secret
             "name": "Main Brush",
-            "icon": f"https://{pim_host()}/api/pim/file/get/61a5f0a45afd254c7a5c6959",
+            "icon": "",
             "url": "",
             "paramType": "URL",
             "type": "brush",
@@ -99,7 +101,7 @@ async def _handle_get_purchase_url(_: Request) -> Any:
         {
             "id": "6284c3c0dd78021dc557ffbe",  # pragma: allowlist secret
             "name": "Filter",
-            "icon": f"https://{pim_host()}/api/pim/file/get/61a5f0e472e3052928c1160a",
+            "icon": "",
             "url": "",
             "paramType": "URL",
             "type": "heap",
@@ -116,7 +118,7 @@ async def _handle_get_purchase_url(_: Request) -> Any:
         {
             "id": "62df49bb55e82d2a2c6214de",  # pragma: allowlist secret
             "name": "Dust Bag",
-            "icon": f"https://{pim_host()}/api/pim/file/get/61a5f1fded5034391bb5281a",
+            "icon": "",
             "url": "",
             "paramType": "URL",
             "type": "dustBag",
@@ -133,7 +135,7 @@ async def _handle_get_purchase_url(_: Request) -> Any:
         {
             "id": "6284c3c6dd7802847257ffc3",  # pragma: allowlist secret
             "name": "Disposable Cleaning Cloth",
-            "icon": f"https://{pim_host()}/api/pim/file/get/61d6592cfe802336b9d12e7d",
+            "icon": "",
             "url": "",
             "paramType": "URL",
             "type": "oneTimeCloth",
@@ -150,7 +152,7 @@ async def _handle_get_purchase_url(_: Request) -> Any:
         {
             "id": "6284c3c9dd78023a6057ffc5",  # pragma: allowlist secret
             "name": "Other Components",
-            "icon": f"https://{pim_host()}/api/pim/file/get/61a5f38172e305764bc1160c",
+            "icon": "",
             "url": "",
             "paramType": "URL",
             "type": "unitCare",
@@ -173,7 +175,7 @@ async def _handle_get_purchase_url(_: Request) -> Any:
         {
             "id": "6284c3ccdd78024ea157ffc7",  # pragma: allowlist secret
             "name": "Air Freshener Capsule",
-            "icon": f"https://{pim_host()}/api/pim/file/get/61d659e6fd39e48ab8132dec",
+            "icon": "",
             "url": "",
             "paramType": "URL",
             "type": "dModule",
