@@ -12,11 +12,41 @@ from . import PREFIX
 
 routes = web.RouteTableDef()
 
+_CONSUMABLE_TYPES: tuple[str, ...] = (
+    "sideBrush",
+    "brush",
+    "heap",
+    "dustBag",
+    "oneTimeCloth",
+    "unitCare",
+    "dModule",
+)
+
+# Consumable types a robot class supports, keyed by the class id the app sends as "cid".
+# A class that is not listed gets the full catalogue, the way the endpoint always answered.
+_CONSUMABLE_TYPES_BY_CLASS: dict[str, tuple[str, ...]] = {
+    # DEEBOT N8: no auto-empty station, no mopping cloth, no air freshener.
+    "ty84oi": ("sideBrush", "brush", "heap", "unitCare"),
+}
+
+
+async def _supported_consumable_types(request: Request) -> tuple[str, ...]:
+    """Return the consumable types the robot in the request supports."""
+    class_id = request.query.get("cid") or request.query.get("mid")
+    if class_id is None and request.content_type == "application/json" and request.can_read_body:
+        try:
+            payload = await request.json()
+        except ValueError:
+            payload = None
+        if isinstance(payload, dict):
+            class_id = payload.get("cid") or payload.get("mid")
+    return _CONSUMABLE_TYPES_BY_CLASS.get(str(class_id), _CONSUMABLE_TYPES)
+
 
 @routes.view(f"{PREFIX}/consumable/getPurchaseUrl")
 @bind(LEGACY_MSG)
-async def _handle_get_purchase_url(_: Request) -> Any:
-    """Get purchase url."""
+async def _handle_get_purchase_url(request: Request) -> Any:
+    """Get the purchase url of the consumables of the requesting robot model."""
     desc_side_brush = (
         "Dual Side Brushes can collect dust and send it to the Main Brush, so as to better clean the corners."
         " In the process of cleaning, the Side Brush may get entangled with hair. Please remove the hair with"
@@ -61,7 +91,7 @@ async def _handle_get_purchase_url(_: Request) -> Any:
         " it is recommended to change the Air Freshening Capsule every 60 hours or less."
     )
 
-    return [
+    entries = [
         {
             "id": "62df48fe55e82d6b346214d9",  # pragma: allowlist secret
             "name": "Side Brush",
@@ -188,3 +218,6 @@ async def _handle_get_purchase_url(_: Request) -> Any:
             "hasLifeSpan": 0,
         },
     ]
+
+    supported = set(await _supported_consumable_types(request))
+    return [entry for entry in entries if entry["type"] in supported]
