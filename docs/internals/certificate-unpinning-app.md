@@ -71,11 +71,22 @@ Editing a patcher only rebuilds the image's last layer.
 adb install-multiple --no-incremental data/<app-name>/*.apk
 ```
 
-**2.** Install Bumper's CA on the phone as a **user CA certificate**:
+**2.** On **Android 17 and newer**, allow the app to reach devices on the local
+network. Android drops an app's connections to LAN addresses until it holds
+this permission, and with Bumper every API host is a LAN address:
+
+```sh
+adb shell pm grant com.eco.global.app android.permission.ACCESS_LOCAL_NETWORK
+```
+
+Allowing it in the app's permission settings on the phone does the same. The
+grant is lost when the app is uninstalled, so repeat it after a fresh install.
+
+**3.** Install Bumper's CA on the phone as a **user CA certificate**:
 Settings → Security → Encryption & credentials → Install a certificate → CA
 certificate, and select `certs/ca.crt`. The script does not do this for you.
 
-**3.** Point the app at your Bumper instance (see [DNS Setup](../getting_started/dns.md)).
+**4.** Point the app at your Bumper instance (see [DNS Setup](../getting_started/dns.md)).
 
 #### Device requirement
 
@@ -140,6 +151,17 @@ regenerates its certificates.
 **"Trust anchor for certification path not found" in logcat, robot never
 reacts.** The MQTT pin is still in place - the app was built with
 `SKIP_MQTT_CA=1`, or with an older version of the script. Rebuild and reinstall.
+
+**The app stays on the region screen; logcat shows `SocketTimeoutException:
+failed to connect to .../<LAN address> (port 443)`.** DNS already points at
+Bumper and the port answers from other devices, even from `adb shell` on the
+same phone, but nothing from the app arrives at Bumper. Android 17 is blocking
+the app's local network access. Check and grant the permission:
+
+```sh
+adb shell dumpsys package com.eco.global.app | grep ACCESS_LOCAL_NETWORK
+adb shell pm grant com.eco.global.app android.permission.ACCESS_LOCAL_NETWORK
+```
 
 **The app installs but the login screen is white.** The main activity crashed.
 Check logcat for `SoLoaderDSONotFoundError`; that means the device ABI does not
